@@ -14,7 +14,7 @@ This folder is a **local asset shelf** for future features and prototypes. These
 ## Included individual PNG assets
 
 - `space/ships/` — 12 player ship variants.
-- `space/enemies/` — 14 enemy and UFO sprites.
+- `space/enemies/` — 18 enemy and UFO sprites (14 enemy ships plus 4 UFOs).
 - `space/meteors/` — 10 meteor sprites in multiple sizes and tones.
 - `space/powerups/` — 15 shield, bolt, star and pickup icons.
 - `space/planets/` — 10 high-resolution planet renders.
@@ -25,6 +25,14 @@ This folder is a **local asset shelf** for future features and prototypes. These
 
 - `audio/sci-fi/` — computer ambience, engine loop, explosion, force-field and laser effects.
 - `audio/interface/` — click, confirmation, open, back and error sounds.
+
+## Collection size
+
+- 85 individual PNG sprites and UI pieces.
+- 6 SVG vector sheets containing many additional individual designs.
+- 10 OGG sound effects.
+- 9 pack license/source text files.
+- Approximately 5 MB total, kept outside the game's startup cache.
 
 ## Sources and licenses
 
