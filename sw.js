@@ -1,6 +1,6 @@
 "use strict";
 
-const CACHE_NAME = "zero-to-infinite-v5";
+const CACHE_NAME = "zero-to-infinite-v9";
 const APP_FILES = [
   "./",
   "./index.html",

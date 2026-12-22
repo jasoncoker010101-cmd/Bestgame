@@ -133,6 +133,38 @@
       // Ignore device-specific audio failures.
     }
   }
+  function playNoise(duration, delay, volume, cutoff) {
+    if (!soundEnabled) return;
+    prepareAudio();
+    if (!audioContext) return;
+    try {
+      const length = Math.max(1, Math.floor(audioContext.sampleRate * duration));
+      const buffer = audioContext.createBuffer(1, length, audioContext.sampleRate);
+      const samples = buffer.getChannelData(0);
+      for (let i = 0; i < length; i += 1) samples[i] = (Math.random() * 2 - 1) * (1 - i / length);
+      const source = audioContext.createBufferSource();
+      const filter = audioContext.createBiquadFilter();
+      const gain = audioContext.createGain();
+      const startAt = audioContext.currentTime + delay;
+      source.buffer = buffer;
+      filter.type = "lowpass";
+      filter.frequency.setValueAtTime(cutoff, startAt);
+      gain.gain.setValueAtTime(volume, startAt);
+      gain.gain.exponentialRampToValueAtTime(0.0001, startAt + duration);
+      source.connect(filter);
+      filter.connect(gain);
+      gain.connect(audioContext.destination);
+      source.start(startAt);
+      source.stop(startAt + duration + 0.01);
+      source.onended = function () {
+        source.disconnect();
+        filter.disconnect();
+        gain.disconnect();
+      };
+    } catch (error) {
+      // Audio is optional; the game remains playable if a device rejects the effect.
+    }
+  }
   function playSound(kind) {
     if (!soundEnabled) return;
     if (kind === "tap") {
@@ -140,16 +172,20 @@
       if (now - lastTapSoundAt < 42) return;
       lastTapSoundAt = now;
       playTone(420 + (state.totalTaps % 6) * 28, 0.075, 0, 0.035, "sine", 620);
+      playNoise(0.025, 0, 0.009, 2800);
     } else if (kind === "buy") {
       playTone(610, 0.095, 0, 0.045, "triangle", 760);
       playTone(820, 0.12, 0.075, 0.035, "sine", 980);
+      playNoise(0.045, 0, 0.012, 1900);
     } else if (kind === "milestone") {
       playTone(523.25, 0.19, 0, 0.05, "sine", 560);
       playTone(659.25, 0.2, 0.11, 0.045, "sine", 700);
       playTone(783.99, 0.28, 0.22, 0.05, "triangle", 920);
+      playNoise(0.09, 0.18, 0.01, 3400);
     } else if (kind === "boost") {
       playTone(240, 0.28, 0, 0.055, "sawtooth", 480);
       playTone(480, 0.32, 0.16, 0.045, "triangle", 960);
+      playNoise(0.16, 0.1, 0.012, 2400);
     } else if (kind === "ascend") {
       playTone(392, 0.42, 0, 0.045, "sine", 440);
       playTone(523.25, 0.44, 0.12, 0.045, "sine", 587);
@@ -178,6 +214,7 @@
     button.classList.remove("is-pulsing");
     void button.offsetWidth;
     button.classList.add("is-pulsing");
+    if (typeof navigator.vibrate === "function") navigator.vibrate(8);
     window.setTimeout(function () { button.classList.remove("is-pulsing"); }, 520);
   }
 
@@ -394,12 +431,21 @@
   function setTab(tab) {
     if (!["upgrades", "milestones", "ascend"].includes(tab)) return;
     activeTab = tab;
+    setMobileScreen(tab);
     document.querySelectorAll("[data-tab]").forEach(function (button) {
       const selected = button.dataset.tab === tab;
       button.classList.toggle("is-active", selected);
       button.setAttribute("aria-selected", selected ? "true" : "false");
     });
     renderTab();
+  }
+  function setMobileScreen(screen) {
+    if (!["play", "upgrades", "milestones", "ascend"].includes(screen)) return;
+    document.body.dataset.mobileView = screen;
+    document.querySelectorAll("[data-mobile-view]").forEach(function (button) {
+      if (button.dataset.mobileView === screen) button.setAttribute("aria-current", "page");
+      else button.removeAttribute("aria-current");
+    });
   }
   function buyUpgrade(id) {
     const def = UPGRADE_DEFS.find(function (item) { return item.id === id; });
@@ -544,6 +590,13 @@
   });
   document.querySelectorAll("[data-tab]").forEach(function (button) {
     button.addEventListener("click", function () { setTab(button.dataset.tab); });
+  });
+  document.querySelectorAll("[data-mobile-view]").forEach(function (button) {
+    button.addEventListener("click", function () {
+      const view = button.dataset.mobileView;
+      if (view === "play") setMobileScreen(view);
+      else setTab(view);
+    });
   });
   document.querySelectorAll("[data-open-tab]").forEach(function (button) {
     button.addEventListener("click", function () { setTab(button.dataset.openTab); $("tab-content").scrollIntoView({ behavior: "smooth", block: "nearest" }); });

@@ -3,14 +3,14 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#10150f">
+  <meta name="theme-color" content="#080c16">
   <meta name="description" content="Start with one spark. Build your way to infinity in this idle incremental game.">
   <title>Zero to Infinite</title>
   <link rel="manifest" href="./manifest.webmanifest">
   <link rel="icon" href="./icons/icon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="./styles.css">
 </head>
-<body>
+<body data-mobile-view="play">
     <div class="app-shell">
     <header class="topbar">
       <a class="brand" href="./" aria-label="Zero to Infinite home">
@@ -28,7 +28,7 @@
       </div>
     </header>
 
-    <main class="layout">
+    <main class="layout" id="game-layout">
       <section class="play-column" aria-label="Your energy core">
         <div class="rank-card panel">
           <div class="rank-topline">
@@ -59,6 +59,7 @@
             <div><span class="stat-heading"><svg class="stat-icon" aria-hidden="true"><use href="./assets/kenney-icons.svg#icon-coin"></use></svg><span class="stat-label">TOTAL EARNED</span></span><strong id="lifetime-value">0</strong></div>
           </div>
         </div>
+        <div class="offline-note" id="offline-note" hidden></div>
 
         <div class="core-panel panel">
           <div class="core-heading">
@@ -119,9 +120,23 @@
         </nav>
 
         <div class="tab-content" id="tab-content" aria-live="polite"></div>
-        <div class="offline-note" id="offline-note" hidden></div>
       </section>
     </main>
+
+    <nav class="mobile-nav" aria-label="Game screens">
+      <button class="mobile-nav-button" type="button" data-mobile-view="play" aria-current="page">
+        <svg aria-hidden="true"><use href="./assets/kenney-icons.svg#icon-star"></use></svg><span>Play</span>
+      </button>
+      <button class="mobile-nav-button" type="button" data-mobile-view="upgrades">
+        <svg aria-hidden="true"><use href="./assets/kenney-icons.svg#icon-shopping-cart"></use></svg><span>Shop</span>
+      </button>
+      <button class="mobile-nav-button" type="button" data-mobile-view="milestones">
+        <svg aria-hidden="true"><use href="./assets/kenney-icons.svg#icon-podium"></use></svg><span>Goals</span>
+      </button>
+      <button class="mobile-nav-button" type="button" data-mobile-view="ascend">
+        <svg aria-hidden="true"><use href="./assets/kenney-icons.svg#icon-diamond"></use></svg><span>Ascend</span>
+      </button>
+    </nav>
 
     <footer class="app-footer">
       <span>ZERO TO INFINITE <span class="footer-separator">/</span> YOUR LOCAL SAVE</span>

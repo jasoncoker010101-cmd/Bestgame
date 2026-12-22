@@ -1,6 +1,6 @@
 # Zero to Infinite
 
-A mobile-first incremental energy game built with plain HTML, CSS, and JavaScript. Its interface uses a compact, familiar idle-game shop layout with a warm workshop palette. No framework, build step, external library, or account is required.
+A mobile-first incremental energy game built with plain HTML, CSS, and JavaScript. Its cosmic workshop interface pairs a glowing, animated energy core with thumb-friendly navigation between play, upgrades, goals, and ascension. Local synthesized effects keep the game self-contained on desktop and touch screens. No framework, build step, external library, or account is required.
 
 ## Play
 
@@ -16,7 +16,8 @@ The game is designed for touch screens and can be added to a mobile home screen 
 
 ## Current systems
 
-- Tap the energy core to generate energy, with synthesized sound and animated feedback.
+- Tap the energy core to generate energy, with layered synthesized sound, animated feedback, and gentle haptics on compatible phones.
+- Mobile bottom navigation keeps Play, Shop, Goals, and Ascension one tap away.
 - Toggle game sounds on or off; the preference is remembered on the device.
 - Buy Pulse Strength, Mining Drones, Flux Reactors, and Void Engines.
 - Use ×1, ×10, or MAX purchase modes.
