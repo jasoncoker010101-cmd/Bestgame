@@ -82,14 +82,14 @@
     if (value < 0) value = 0;
     if (value < 1000) {
       if (value >= 100) return value.toFixed(0);
-      if (value >= 10) return value.toFixed(1).replace(/\\.0$/, "");
-      return value.toFixed(2).replace(/0+$/, "").replace(/\\.$/, "");
+      if (value >= 10) return value.toFixed(1).replace(/\.0$/, "");
+      return value.toFixed(2).replace(/0+$/, "").replace(/\.$/, "");
     }
     const suffixes = ["", "K", "M", "B", "T", "Qa", "Qi", "Sx", "Sp", "Oc", "No", "Dc"];
     const group = Math.floor(Math.log10(value) / 3);
     if (group < suffixes.length) {
       const scaled = value / Math.pow(1000, group);
-      return scaled.toFixed(scaled >= 100 ? 0 : scaled >= 10 ? 1 : 2).replace(/\\.0+$/, "") + suffixes[group];
+      return scaled.toFixed(scaled >= 100 ? 0 : scaled >= 10 ? 1 : 2).replace(/\.0+$/, "") + suffixes[group];
     }
     return value.toExponential(2);
   }
