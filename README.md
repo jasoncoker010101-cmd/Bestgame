@@ -40,8 +40,12 @@ Progress is stored on the device and browser where the game is played. Clearing 
 - \`manifest.webmanifest\` — installable app metadata
 - \`sw.js\` — offline app-shell cache
 - \`icons/icon.svg\` — app icon
+- \`assets/kenney/\` — locally bundled energy coin and gem sprites
+- \`assets/kenney-icons.svg\` — local Kenney CC0 interface icon atlas
 
 ## Art assets
 
 - Three sprites from Kenney's **Platformer Art Deluxe** pack are bundled locally under \`assets/kenney/\`.
-- Their source and license are documented in [ASSET_CREDITS.md](./ASSET_CREDITS.md).
+- Sixteen matching Kenney interface icons are bundled in \`assets/kenney-icons.svg\` for upgrades, milestones, controls, and navigation.
+- Both asset groups are stored locally and included in the service-worker cache, so the game does not hotlink art at runtime.
+- Sources and license details are documented in [ASSET_CREDITS.md](./ASSET_CREDITS.md).
