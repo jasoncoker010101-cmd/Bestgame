@@ -16,7 +16,8 @@ The game is designed for touch screens and can be added to a mobile home screen 
 
 ## Current systems
 
-- Tap the energy core to generate energy.
+- Tap the energy core to generate energy, with synthesized sound and animated feedback.
+- Toggle game sounds on or off; the preference is remembered on the device.
 - Buy Pulse Strength, Mining Drones, Flux Reactors, and Void Engines.
 - Use ×1, ×10, or MAX purchase modes.
 - Machines generate energy while the game is open and while you are away.
