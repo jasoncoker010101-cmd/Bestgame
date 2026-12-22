@@ -19,11 +19,11 @@
       </a>
       <div class="header-actions">
         <button class="sound-toggle" id="sound-toggle" type="button" aria-pressed="true" aria-label="Mute game sounds">
-          <span class="sound-icon" id="sound-icon" aria-hidden="true">♫</span>
+          <svg class="sound-icon" id="sound-icon" aria-hidden="true"><use href="./assets/kenney-icons.svg#icon-sound-on"></use></svg>
           <span id="sound-label">SOUND ON</span>
         </button>
         <div class="save-indicator" id="save-status" aria-live="polite">
-          <span class="save-dot"></span><span>LOCAL SAVE</span>
+          <svg class="save-icon" aria-hidden="true"><use href="./assets/kenney-icons.svg#icon-save"></use></svg><span class="save-dot"></span><span>LOCAL SAVE</span>
         </div>
       </div>
     </header>
@@ -86,7 +86,7 @@
           </div>
           <div class="core-hint">Tap the core to make energy. Your machines keep working while you're away.</div>
           <button class="overdrive-button" id="overdrive-button" type="button">
-            <span class="overdrive-icon" aria-hidden="true">↯</span>
+            <span class="overdrive-icon" aria-hidden="true"><svg><use href="./assets/kenney-icons.svg#icon-forward"></use></svg></span>
             <span class="overdrive-copy"><strong id="overdrive-label">ACTIVATE OVERDRIVE</strong><small id="overdrive-sub">2× output for 30 seconds</small></span>
             <span class="overdrive-key">2×</span>
           </button>
@@ -113,9 +113,9 @@
         </div>
 
         <nav class="tab-bar" aria-label="Progression sections">
-          <button class="tab-button is-active" type="button" data-tab="upgrades" aria-selected="true">Shop</button>
-          <button class="tab-button" type="button" data-tab="milestones" aria-selected="false">Goals</button>
-          <button class="tab-button" type="button" data-tab="ascend" aria-selected="false">Ascension</button>
+          <button class="tab-button is-active" type="button" data-tab="upgrades" aria-selected="true"><svg class="tab-icon" aria-hidden="true"><use href="./assets/kenney-icons.svg#icon-shopping-cart"></use></svg><span>Shop</span></button>
+          <button class="tab-button" type="button" data-tab="milestones" aria-selected="false"><svg class="tab-icon" aria-hidden="true"><use href="./assets/kenney-icons.svg#icon-podium"></use></svg><span>Goals</span></button>
+          <button class="tab-button" type="button" data-tab="ascend" aria-selected="false"><svg class="tab-icon" aria-hidden="true"><use href="./assets/kenney-icons.svg#icon-diamond"></use></svg><span>Ascension</span></button>
         </nav>
 
         <div class="tab-content" id="tab-content" aria-live="polite"></div>
@@ -125,7 +125,7 @@
 
     <footer class="app-footer">
       <span>ZERO TO INFINITE <span class="footer-separator">/</span> YOUR LOCAL SAVE</span>
-      <button class="text-button reset-button" id="reset-button" type="button">RESET SAVE</button>
+      <button class="text-button reset-button" id="reset-button" type="button"><svg class="reset-icon" aria-hidden="true"><use href="./assets/kenney-icons.svg#icon-trash"></use></svg>RESET SAVE</button>
     </footer>
   </div>
 
