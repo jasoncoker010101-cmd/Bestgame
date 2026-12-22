@@ -20,8 +20,14 @@
         <span class="brand-mark" aria-hidden="true">Z<span>∞</span></span>
         <span class="brand-words"><strong>ZERO</strong><small>TO INFINITE</small></span>
       </a>
-      <div class="save-indicator" id="save-status" aria-live="polite">
-        <span class="save-dot"></span><span>LOCAL SAVE</span>
+      <div class="header-actions">
+        <button class="sound-toggle" id="sound-toggle" type="button" aria-pressed="true" aria-label="Mute game sounds">
+          <span class="sound-icon" id="sound-icon" aria-hidden="true">♫</span>
+          <span id="sound-label">SOUND ON</span>
+        </button>
+        <div class="save-indicator" id="save-status" aria-live="polite">
+          <span class="save-dot"></span><span>LOCAL SAVE</span>
+        </div>
       </div>
     </header>
 
@@ -76,6 +82,10 @@
               <span class="pulse-main">TAP</span>
               <span class="pulse-sub">GENERATE ENERGY</span>
             </button>
+          </div>
+          <div class="game-toast" id="game-toast" role="status" aria-live="polite" hidden>
+            <span class="toast-kicker" id="toast-kicker"></span>
+            <strong id="toast-message"></strong>
           </div>
           <div class="core-hint">Every tap adds energy. Upgrades keep it growing while you're away.</div>
           <button class="overdrive-button" id="overdrive-button" type="button">
