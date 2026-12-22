@@ -24,14 +24,17 @@ This folder is a **local asset shelf** for future features and prototypes. These
 ## Included audio
 
 - `audio/sci-fi/` — computer ambience, engine loop, explosion, force-field and laser effects.
+- `models/space-kit/` — GLB astronaut, alien, spacecraft and modular corridor props.
+- `models/space-station/` — GLB computer and station-interior props.
 - `audio/interface/` — click, confirmation, open, back and error sounds.
 
 ## Collection size
 
 - 85 individual PNG sprites and UI pieces.
+- 3D GLB models for space scenes and station interiors.
 - 6 SVG vector sheets containing many additional individual designs.
 - 10 OGG sound effects.
-- 9 pack license/source text files.
+- 11 pack license/source text files.
 - Approximately 5 MB total, kept outside the game's startup cache.
 
 ## Sources and licenses
