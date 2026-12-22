@@ -129,7 +129,7 @@
     return Math.max(1, Math.floor(def.baseCost * Math.pow(def.growth, owned)));
   }
   function getBundle(def, mode) {
-    const target = mode === "max" ? 250 : Number(mode);
+    const target = mode === "max" ? 5000 : Number(mode);
     let quantity = 0;
     let totalCost = 0;
     let nextCost = getCost(def, state.upgrades[def.id]);
