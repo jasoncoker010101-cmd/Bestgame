@@ -333,7 +333,7 @@
   function renderAscend() {
     const ready = state.runEarned >= ASCEND_REQUIREMENT;
     const gain = previewCores();
-    let html = '<div class="ascend-summary"><div class="shard-art" aria-hidden="true">◆</div><span class="summary-label">THE NEXT EVOLUTION</span>';
+    let html = '<div class="ascend-summary"><div class="shard-art" aria-hidden="true"><img src="./assets/kenney/gem-blue.png" alt=""></div><span class="summary-label">THE NEXT EVOLUTION</span>';
     html += '<strong class="summary-value">Turn progress into power.</strong>';
     html += '<span class="summary-note">Ascension resets your current energy and purchased upgrades, but Core Shards permanently increase all output. Your lifetime milestones stay unlocked.</span></div>';
     html += '<div class="ascend-stats"><div class="ascend-stat"><span>CORE SHARDS OWNED</span><strong>' + format(state.cores) + '</strong></div>';

@@ -253,3 +253,28 @@ button:focus-visible, a:focus-visible { outline: 2px solid var(--gold); outline-
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
 }
+
+/* Kenney Platformer Art Deluxe sprites */
+.energy-symbol { overflow: hidden; }
+.energy-symbol img {
+  display: block; width: 34px; height: 34px; object-fit: contain;
+  image-rendering: auto; filter: drop-shadow(0 2px 1px rgba(0,0,0,.2));
+}
+.pulse-spark {
+  width: 55px; height: 55px; display: grid; place-items: center;
+  line-height: 1; margin-bottom: 1px;
+}
+.pulse-spark img {
+  display: block; width: 53px; height: 53px; object-fit: contain;
+  image-rendering: auto; filter: drop-shadow(0 3px 2px rgba(72,45,9,.28));
+}
+.permanent-icon img, .shard-art img {
+  display: block; width: 31px; height: 31px; object-fit: contain;
+  image-rendering: auto; filter: drop-shadow(0 2px 2px rgba(0,0,0,.24));
+}
+.shard-art img { width: 37px; height: 37px; }
+.pulse-button .pulse-spark { transition: transform .16s ease; }
+.pulse-button:active .pulse-spark { transform: translateY(2px) scale(.94); }
+@media (prefers-reduced-motion: reduce) {
+  .pulse-button .pulse-spark { transition: none; }
+}

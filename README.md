@@ -40,3 +40,8 @@ Progress is stored on the device and browser where the game is played. Clearing 
 - \`manifest.webmanifest\` — installable app metadata
 - \`sw.js\` — offline app-shell cache
 - \`icons/icon.svg\` — app icon
+
+## Art assets
+
+- Three sprites from Kenney's **Platformer Art Deluxe** pack are bundled locally under \`assets/kenney/\`.
+- Their source and license are documented in [ASSET_CREDITS.md](./ASSET_CREDITS.md).
