@@ -22,13 +22,13 @@
     { at: 25000000, name: "Infinite", icon: "diamond", reward: "+3% output", note: "The beginning was only a warm-up." }
   ];
   const RANKS = [
-    { at: 0, name: "Dormant" },
-    { at: 100, name: "Spark" },
-    { at: 1000, name: "Conduit" },
-    { at: 10000, name: "Reactor" },
-    { at: 100000, name: "Nova" },
-    { at: 1000000, name: "Singularity" },
-    { at: 10000000, name: "Infinite" }
+    { at: 0, name: "Dormant", icon: "off" },
+    { at: 100, name: "Spark", icon: "star" },
+    { at: 1000, name: "Conduit", icon: "network" },
+    { at: 10000, name: "Reactor", icon: "cog" },
+    { at: 100000, name: "Nova", icon: "badge" },
+    { at: 1000000, name: "Singularity", icon: "adjust" },
+    { at: 10000000, name: "Infinite", icon: "diamond" }
   ];
   const $ = function (id) { return document.getElementById(id); };
   const defaultState = function () {
@@ -478,6 +478,8 @@
     $("multiplier-label").textContent = powerMultiplier().toFixed(2) + "× total output";
     const info = rankInfo();
     $("rank-name").textContent = info.current.name;
+    const rankIcon = $("rank-icon-use");
+    if (rankIcon) rankIcon.setAttribute("href", "./assets/kenney-icons.svg#icon-" + info.current.icon);
     $("rank-next-label").textContent = info.next ? "NEXT: " + info.next.name.toUpperCase() : "MAX CLASS";
     $("rank-progress-fill").style.width = info.percent + "%";
     $("rank-progress").setAttribute("aria-valuenow", String(Math.round(info.percent)));
