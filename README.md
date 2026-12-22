@@ -1,6 +1,6 @@
 # Zero to Infinite
 
-A mobile-first incremental energy game built with plain HTML, CSS, and JavaScript. No framework, build step, external library, or account is required.
+A mobile-first incremental energy game built with plain HTML, CSS, and JavaScript. Its interface uses a compact, familiar idle-game shop layout with a warm workshop palette. No framework, build step, external library, or account is required.
 
 ## Play
 
