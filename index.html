@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#090d19">
+  <meta name="description" content="Start with one spark. Build your way to infinity in this idle incremental game.">
+  <title>Zero to Infinite</title>
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" href="./icons/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <div class="ambient ambient-one" aria-hidden="true"></div>
+  <div class="ambient ambient-two" aria-hidden="true"></div>
+
+  <div class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="./" aria-label="Zero to Infinite home">
+        <span class="brand-mark" aria-hidden="true">Z<span>∞</span></span>
+        <span class="brand-words"><strong>ZERO</strong><small>TO INFINITE</small></span>
+      </a>
+      <div class="save-indicator" id="save-status" aria-live="polite">
+        <span class="save-dot"></span><span>LOCAL SAVE</span>
+      </div>
+    </header>
+
+    <main class="layout">
+      <section class="play-column" aria-label="Your energy core">
+        <div class="rank-card panel">
+          <div class="rank-topline">
+            <span class="eyebrow">CURRENT CLASS</span>
+            <span class="rank-tag" id="rank-next-label">NEXT: SPARK</span>
+          </div>
+          <div class="rank-name" id="rank-name">Dormant</div>
+          <div class="rank-progress-track" role="progressbar" aria-label="Progress to next class" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="rank-progress">
+            <div class="rank-progress-fill" id="rank-progress-fill"></div>
+          </div>
+          <div class="rank-foot">
+            <span id="rank-progress-label">0 / 100 lifetime energy</span>
+            <span id="rank-bonus-label">+0% milestone boost</span>
+          </div>
+        </div>
+
+        <div class="energy-panel panel">
+          <div class="energy-heading">
+            <div>
+              <span class="eyebrow">AVAILABLE ENERGY</span>
+              <div class="energy-value" id="energy-value">0</div>
+            </div>
+            <div class="energy-symbol" aria-hidden="true">✦</div>
+          </div>
+          <div class="energy-stats">
+            <div><span class="stat-label">PER SECOND</span><strong id="rate-value">0</strong></div>
+            <div><span class="stat-label">PER TAP</span><strong id="tap-value">1</strong></div>
+            <div><span class="stat-label">LIFETIME</span><strong id="lifetime-value">0</strong></div>
+          </div>
+        </div>
+
+        <div class="core-panel panel">
+          <div class="core-heading">
+            <div>
+              <span class="eyebrow">ENERGY GENERATOR</span>
+              <h1>Feed the core.</h1>
+            </div>
+            <span class="core-live"><span></span> ONLINE</span>
+          </div>
+          <div class="core-stage" id="core-stage">
+            <div class="orbit orbit-a"></div>
+            <div class="orbit orbit-b"></div>
+            <div class="orbit orbit-c"></div>
+            <div class="core-glow"></div>
+            <div class="float-layer" id="float-layer" aria-hidden="true"></div>
+            <button class="pulse-button" id="pulse-button" type="button" aria-label="Generate energy">
+              <span class="pulse-spark" aria-hidden="true">✦</span>
+              <span class="pulse-main">TAP</span>
+              <span class="pulse-sub">GENERATE ENERGY</span>
+            </button>
+          </div>
+          <div class="core-hint">Every tap adds energy. Upgrades keep it growing while you're away.</div>
+          <button class="overdrive-button" id="overdrive-button" type="button">
+            <span class="overdrive-icon" aria-hidden="true">↯</span>
+            <span class="overdrive-copy"><strong id="overdrive-label">ACTIVATE OVERDRIVE</strong><small id="overdrive-sub">2× output for 30 seconds</small></span>
+            <span class="overdrive-key">2×</span>
+          </button>
+        </div>
+
+        <div class="permanent-card panel">
+          <div class="permanent-icon" aria-hidden="true">◆</div>
+          <div class="permanent-copy">
+            <span class="eyebrow">PERMANENT POWER</span>
+            <strong><span id="core-count">0</span> Core Shards</strong>
+            <small id="multiplier-label">1.00× total output</small>
+          </div>
+          <button class="text-button" type="button" data-open-tab="ascend">VIEW <span aria-hidden="true">→</span></button>
+        </div>
+      </section>
+
+      <section class="progress-column panel" aria-label="Progression">
+        <div class="section-heading">
+          <div>
+            <span class="eyebrow">BUILD YOUR POWER</span>
+            <h2>Progression</h2>
+          </div>
+          <span class="section-index">01 / 03</span>
+        </div>
+
+        <nav class="tab-bar" aria-label="Progression sections">
+          <button class="tab-button is-active" type="button" data-tab="upgrades" aria-selected="true">Upgrades</button>
+          <button class="tab-button" type="button" data-tab="milestones" aria-selected="false">Milestones</button>
+          <button class="tab-button" type="button" data-tab="ascend" aria-selected="false">Ascend</button>
+        </nav>
+
+        <div class="tab-content" id="tab-content" aria-live="polite"></div>
+        <div class="offline-note" id="offline-note" hidden></div>
+      </section>
+    </main>
+
+    <footer class="app-footer">
+      <span>ZERO TO INFINITE <span class="footer-separator">/</span> BUILD 01</span>
+      <button class="text-button reset-button" id="reset-button" type="button">RESET SAVE</button>
+    </footer>
+  </div>
+
+  <script src="./game.js" defer></script>
+</body>
+</html>
