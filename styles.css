@@ -112,6 +112,15 @@ button:focus-visible, a:focus-visible { outline: 2px solid var(--gold); outline-
 }
 .pulse-button::before { content: ""; position: absolute; inset: 9px; border: 1px solid rgba(90,62,20,.35); border-radius: 50%; }
 .pulse-button:active { transform: translateY(4px) scale(.97); box-shadow: inset 0 2px 2px rgba(255,255,255,.35), inset 0 -4px 0 rgba(75,48,13,.2), 0 3px 0 #49391f, 0 6px 11px rgba(0,0,0,.22); filter: brightness(1.04); }
+.pulse-button::after {
+  content: ""; position: absolute; inset: -4px; border: 2px solid transparent;
+  border-radius: 50%; pointer-events: none;
+}
+.pulse-button.is-pulsing::after { animation: tap-ripple .42s ease-out; }
+@keyframes tap-ripple {
+  0% { inset: -3px; opacity: .9; border-color: rgba(255,236,185,.85); }
+  100% { inset: -27px; opacity: 0; border-color: rgba(255,236,185,0); }
+}
 .pulse-spark { color: #70501f; font-size: 19px; line-height: 1; }
 .pulse-main { font-size: 20px; line-height: 1.1; font-weight: 900; letter-spacing: .04em; }
 .pulse-sub { color: #57431e; font-size: 7px; letter-spacing: .11em; font-weight: 850; }
