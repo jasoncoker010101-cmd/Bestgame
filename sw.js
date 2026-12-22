@@ -1,6 +1,6 @@
 "use strict";
 
-const CACHE_NAME = "zero-to-infinite-v4";
+const CACHE_NAME = "zero-to-infinite-v5";
 const APP_FILES = [
   "./",
   "./index.html",
@@ -8,6 +8,7 @@ const APP_FILES = [
   "./game.js",
   "./manifest.webmanifest",
   "./icons/icon.svg",
+  "./assets/kenney-icons.svg",
   "./assets/kenney/coin-gold.png",
   "./assets/kenney/gem-blue.png",
   "./assets/kenney/gem-green.png"
