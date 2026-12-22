@@ -5,21 +5,21 @@
   const MAX_OFFLINE_SECONDS = 8 * 60 * 60;
   const ASCEND_REQUIREMENT = 25000;
   const UPGRADE_DEFS = [
-    { id: "pulse", name: "Pulse Strength", icon: "✦", description: "Adds 1 energy to every tap.", baseCost: 15, growth: 1.16, effect: "tap", amount: 1 },
-    { id: "drone", name: "Mining Drone", icon: "⌁", description: "Automatically creates 0.8 energy per second.", baseCost: 60, growth: 1.17, effect: "idle", amount: 0.8 },
-    { id: "reactor", name: "Flux Reactor", icon: "◈", description: "Adds 5 energy per second.", baseCost: 450, growth: 1.18, effect: "idle", amount: 5 },
-    { id: "void", name: "Void Engine", icon: "✧", description: "Adds 30 energy per second.", baseCost: 3500, growth: 1.2, effect: "idle", amount: 30 }
+    { id: "pulse", name: "Pulse Strength", icon: "star", description: "Adds 1 energy to every tap.", baseCost: 15, growth: 1.16, effect: "tap", amount: 1 },
+    { id: "drone", name: "Mining Drone", icon: "robot", description: "Automatically creates 0.8 energy per second.", baseCost: 60, growth: 1.17, effect: "idle", amount: 0.8 },
+    { id: "reactor", name: "Flux Reactor", icon: "cog", description: "Adds 5 energy per second.", baseCost: 450, growth: 1.18, effect: "idle", amount: 5 },
+    { id: "void", name: "Void Engine", icon: "network", description: "Adds 30 energy per second.", baseCost: 3500, growth: 1.2, effect: "idle", amount: 30 }
   ];
   const MILESTONES = [
-    { at: 100, name: "First Spark", reward: "+3% output", note: "Your core has awakened." },
-    { at: 500, name: "Steady Current", reward: "+3% output", note: "Energy is beginning to flow." },
-    { at: 2500, name: "Power Circuit", reward: "+3% output", note: "Your first real system is online." },
-    { at: 10000, name: "Reactor Online", reward: "+3% output", note: "The core is becoming self-sustaining." },
-    { at: 50000, name: "Overclocked", reward: "+3% output", note: "You've pushed beyond normal limits." },
-    { at: 250000, name: "Nova", reward: "+3% output", note: "Your energy is visible across the void." },
-    { at: 1000000, name: "Singularity", reward: "+3% output", note: "Space bends around your core." },
-    { at: 5000000, name: "Event Horizon", reward: "+3% output", note: "There is no going back." },
-    { at: 25000000, name: "Infinite", reward: "+3% output", note: "The beginning was only a warm-up." }
+    { at: 100, name: "First Spark", icon: "star", reward: "+3% output", note: "Your core has awakened." },
+    { at: 500, name: "Steady Current", icon: "signal-high", reward: "+3% output", note: "Energy is beginning to flow." },
+    { at: 2500, name: "Power Circuit", icon: "network", reward: "+3% output", note: "Your first real system is online." },
+    { at: 10000, name: "Reactor Online", icon: "cog", reward: "+3% output", note: "The core is becoming self-sustaining." },
+    { at: 50000, name: "Overclocked", icon: "forward", reward: "+3% output", note: "You've pushed beyond normal limits." },
+    { at: 250000, name: "Nova", icon: "badge", reward: "+3% output", note: "Your energy is visible across the void." },
+    { at: 1000000, name: "Singularity", icon: "adjust", reward: "+3% output", note: "Space bends around your core." },
+    { at: 5000000, name: "Event Horizon", icon: "off", reward: "+3% output", note: "There is no going back." },
+    { at: 25000000, name: "Infinite", icon: "diamond", reward: "+3% output", note: "The beginning was only a warm-up." }
   ];
   const RANKS = [
     { at: 0, name: "Dormant" },
@@ -92,7 +92,8 @@
     button.classList.toggle("is-muted", !soundEnabled);
     button.setAttribute("aria-pressed", soundEnabled ? "true" : "false");
     button.setAttribute("aria-label", soundEnabled ? "Mute game sounds" : "Turn game sounds on");
-    $("sound-icon").textContent = soundEnabled ? "♫" : "♪";
+    const soundIcon = $("sound-icon");
+    if (soundIcon) soundIcon.innerHTML = '<use href="./assets/kenney-icons.svg#icon-' + (soundEnabled ? "sound-on" : "sound-off") + '"></use>';
     $("sound-label").textContent = soundEnabled ? "SOUND ON" : "SOUND OFF";
   }
   function prepareAudio() {
@@ -300,7 +301,7 @@
     html += '</div><div class="upgrade-list">';
     for (const def of UPGRADE_DEFS) {
       html += '<article class="upgrade-card">';
-      html += '<div class="upgrade-icon" aria-hidden="true">' + def.icon + '</div>';
+      html += '<div class="upgrade-icon" aria-hidden="true"><svg><use href="./assets/kenney-icons.svg#icon-' + def.icon + '"></use></svg></div>';
       html += '<div class="upgrade-info"><div class="upgrade-name-row"><span class="upgrade-name">' + def.name + '</span><span class="upgrade-level" id="level-' + def.id + '">Lv. ' + state.upgrades[def.id] + '</span></div>';
       html += '<div class="upgrade-desc">' + def.description + '</div></div>';
       html += '<button class="buy-button" id="buy-' + def.id + '" type="button" data-buy="' + def.id + '"><span class="buy-label" id="buy-label-' + def.id + '">Buy</span><span class="buy-price" id="buy-price-' + def.id + '"></span></button>';
@@ -320,7 +321,7 @@
     html += '<div class="milestone-list">';
     for (const item of MILESTONES) {
       const done = state.lifetime >= item.at;
-      html += '<div class="milestone-row ' + (done ? "is-unlocked" : "") + '"><div class="milestone-icon">' + (done ? "✓" : "·") + '</div>';
+      html += '<div class="milestone-row ' + (done ? "is-unlocked" : "") + '"><div class="milestone-icon" aria-hidden="true"><svg><use href="./assets/kenney-icons.svg#icon-' + item.icon + '"></use></svg></div>';
       html += '<div><div class="milestone-name">' + item.name + '</div><div class="milestone-desc">' + item.note + ' · ' + format(item.at) + ' energy</div></div>';
       html += '<span class="milestone-reward">' + item.reward + '</span></div>';
     }
@@ -491,7 +492,7 @@
       localStorage.setItem(SAVE_KEY, JSON.stringify(state));
       lastSave = Date.now();
       const indicator = $("save-status");
-      if (indicator) indicator.innerHTML = '<span class="save-dot"></span><span>SAVED LOCALLY</span>';
+      if (indicator) indicator.innerHTML = '<svg class="save-icon" aria-hidden="true"><use href="./assets/kenney-icons.svg#icon-save"></use></svg><span class="save-dot"></span><span>SAVED LOCALLY</span>';
     } catch (error) {
       console.warn("Could not save game progress.", error);
       const indicator = $("save-status");
