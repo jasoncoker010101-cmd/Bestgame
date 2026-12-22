@@ -1,0 +1,19 @@
+{
+  "name": "Zero to Infinite",
+  "short_name": "Zero to Infinite",
+  "description": "Start with one spark. Build your way to infinity.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#090d19",
+  "theme_color": "#090d19",
+  "icons": [
+    {
+      "src": "./icons/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
