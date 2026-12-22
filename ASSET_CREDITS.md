@@ -16,18 +16,20 @@ The asset files are bundled locally in this repository so the game does not need
 
 ## Kenney — Game Icons / Kenney Icon Font
 
-The local SVG atlas `assets/kenney-icons.svg` contains sixteen interface symbols. Each icon is assigned to a game element that it represents:
+The local SVG atlas `assets/kenney-icons.svg` contains eighteen interface symbols. Each icon is assigned to a game element that it represents:
 
-- `star` — Pulse Strength upgrade and First Spark milestone.
+- `star` — Pulse Strength upgrade, Spark rank, and First Spark milestone.
 - `robot` — Mining Drone upgrade.
-- `cog` — Flux Reactor upgrade and Reactor Online milestone.
-- `network` — Void Engine upgrade and Power Circuit milestone.
+- `pointer` — Per Tap statistic.
+- `coin` — Total Earned statistic.
+- `cog` — Flux Reactor upgrade, Reactor rank, and Reactor Online milestone.
+- `network` — Void Engine upgrade, Conduit rank, and Power Circuit milestone.
 - `forward` — Overdrive and Overclocked milestone.
-- `signal-high` — Steady Current milestone.
-- `badge` — Nova milestone.
-- `adjust` — Singularity milestone.
-- `off` — Event Horizon milestone.
-- `diamond` — Infinite milestone, Ascension navigation.
+- `signal-high` — Per Second statistic and Steady Current milestone.
+- `badge` — Nova rank and milestone.
+- `adjust` — Singularity rank and milestone.
+- `off` — Dormant rank and Event Horizon milestone.
+- `diamond` — Infinite rank and milestone, Ascension navigation.
 - `shopping-cart` — Shop navigation.
 - `podium` — Goals navigation.
 - `sound-on` / `sound-off` — sound control state.
