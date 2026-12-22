@@ -76,6 +76,109 @@
   let buyMode = "1";
   let lastTick = Date.now();
   let lastSave = 0;
+  const SOUND_KEY = "zero-to-infinite-sound-v1";
+  let soundEnabled = readSoundPreference();
+  let audioContext = null;
+  let toastTimer = null;
+  let lastTapSoundAt = 0;
+
+  function readSoundPreference() {
+    try { return localStorage.getItem(SOUND_KEY) !== "off"; }
+    catch (error) { return true; }
+  }
+  function updateSoundControl() {
+    const button = $("sound-toggle");
+    if (!button) return;
+    button.classList.toggle("is-muted", !soundEnabled);
+    button.setAttribute("aria-pressed", soundEnabled ? "true" : "false");
+    button.setAttribute("aria-label", soundEnabled ? "Mute game sounds" : "Turn game sounds on");
+    $("sound-icon").textContent = soundEnabled ? "♫" : "♪";
+    $("sound-label").textContent = soundEnabled ? "SOUND ON" : "SOUND OFF";
+  }
+  function prepareAudio() {
+    if (!soundEnabled) return;
+    try {
+      const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+      if (!AudioContextClass) return;
+      if (!audioContext) audioContext = new AudioContextClass();
+      if (audioContext.state === "suspended") audioContext.resume().catch(function () {});
+    } catch (error) {
+      // Audio is an optional enhancement; the game remains playable without it.
+    }
+  }
+  function playTone(frequency, duration, delay, volume, waveform, slideTo) {
+    if (!soundEnabled) return;
+    prepareAudio();
+    if (!audioContext) return;
+    try {
+      const oscillator = audioContext.createOscillator();
+      const gain = audioContext.createGain();
+      const startAt = audioContext.currentTime + delay;
+      oscillator.type = waveform;
+      oscillator.frequency.setValueAtTime(frequency, startAt);
+      if (slideTo) oscillator.frequency.exponentialRampToValueAtTime(slideTo, startAt + duration);
+      gain.gain.setValueAtTime(0.0001, startAt);
+      gain.gain.linearRampToValueAtTime(volume, startAt + 0.012);
+      gain.gain.exponentialRampToValueAtTime(0.0001, startAt + duration);
+      oscillator.connect(gain);
+      gain.connect(audioContext.destination);
+      oscillator.start(startAt);
+      oscillator.stop(startAt + duration + 0.025);
+      oscillator.onended = function () {
+        oscillator.disconnect();
+        gain.disconnect();
+      };
+    } catch (error) {
+      // Ignore device-specific audio failures.
+    }
+  }
+  function playSound(kind) {
+    if (!soundEnabled) return;
+    if (kind === "tap") {
+      const now = Date.now();
+      if (now - lastTapSoundAt < 42) return;
+      lastTapSoundAt = now;
+      playTone(420 + (state.totalTaps % 6) * 28, 0.075, 0, 0.035, "sine", 620);
+    } else if (kind === "buy") {
+      playTone(610, 0.095, 0, 0.045, "triangle", 760);
+      playTone(820, 0.12, 0.075, 0.035, "sine", 980);
+    } else if (kind === "milestone") {
+      playTone(523.25, 0.19, 0, 0.05, "sine", 560);
+      playTone(659.25, 0.2, 0.11, 0.045, "sine", 700);
+      playTone(783.99, 0.28, 0.22, 0.05, "triangle", 920);
+    } else if (kind === "boost") {
+      playTone(240, 0.28, 0, 0.055, "sawtooth", 480);
+      playTone(480, 0.32, 0.16, 0.045, "triangle", 960);
+    } else if (kind === "ascend") {
+      playTone(392, 0.42, 0, 0.045, "sine", 440);
+      playTone(523.25, 0.44, 0.12, 0.045, "sine", 587);
+      playTone(783.99, 0.62, 0.24, 0.05, "triangle", 1046);
+    } else if (kind === "toggle") {
+      playTone(660, 0.09, 0, 0.025, "sine", 880);
+    }
+  }
+  function showToast(kicker, message) {
+    const toast = $("game-toast");
+    if (!toast) return;
+    $("toast-kicker").textContent = kicker;
+    $("toast-message").textContent = message;
+    toast.hidden = false;
+    toast.classList.remove("is-visible");
+    void toast.offsetWidth;
+    toast.classList.add("is-visible");
+    if (toastTimer) window.clearTimeout(toastTimer);
+    toastTimer = window.setTimeout(function () {
+      toast.classList.remove("is-visible");
+      toastTimer = window.setTimeout(function () { toast.hidden = true; }, 220);
+    }, 2600);
+  }
+  function pulseCore() {
+    const button = $("pulse-button");
+    button.classList.remove("is-pulsing");
+    void button.offsetWidth;
+    button.classList.add("is-pulsing");
+    window.setTimeout(function () { button.classList.remove("is-pulsing"); }, 520);
+  }
 
   function format(value) {
     if (!Number.isFinite(value)) return "∞";
@@ -121,9 +224,19 @@
   }
   function earn(amount) {
     if (!Number.isFinite(amount) || amount <= 0) return;
+    const previousLifetime = state.lifetime;
     state.energy = Math.min(1e300, state.energy + amount);
     state.lifetime = Math.min(1e300, state.lifetime + amount);
     state.runEarned = Math.min(1e300, state.runEarned + amount);
+    const unlockedNow = MILESTONES.filter(function (item) {
+      return previousLifetime < item.at && state.lifetime >= item.at;
+    });
+    if (unlockedNow.length) {
+      playSound("milestone");
+      showToast("MILESTONE UNLOCKED", unlockedNow.length === 1
+        ? unlockedNow[0].name + " · " + unlockedNow[0].reward
+        : unlockedNow.length + " milestones unlocked · +" + (unlockedNow.length * 3) + "% output");
+    }
   }
   function getCost(def, owned) {
     return Math.max(1, Math.floor(def.baseCost * Math.pow(def.growth, owned)));
@@ -167,9 +280,12 @@
     window.setTimeout(function () { node.remove(); }, 900);
   }
   function tap(event) {
+    prepareAudio();
     const amount = tapPower();
     earn(amount);
     state.totalTaps += 1;
+    playSound("tap");
+    pulseCore();
     addFloat(amount, event);
     updateHud();
     refreshCurrentTab();
@@ -289,8 +405,11 @@
     if (!def) return;
     const bundle = getBundle(def, buyMode);
     if (bundle.quantity < 1 || bundle.cost > state.energy) return;
+    prepareAudio();
     state.energy -= bundle.cost;
     state.upgrades[id] += bundle.quantity;
+    playSound("buy");
+    showToast("UPGRADE PURCHASED", def.name + " · +" + bundle.quantity + " level" + (bundle.quantity === 1 ? "" : "s"));
     saveState();
     updateHud();
     refreshCurrentTab();
@@ -300,6 +419,9 @@
     const gain = previewCores();
     const message = "Ascend now for " + gain + " Core Shard" + (gain === 1 ? "" : "s") + "?\\n\\nYour current energy and upgrades will reset. Lifetime milestones and existing shards stay.";
     if (!window.confirm(message)) return;
+    prepareAudio();
+    playSound("ascend");
+    showToast("ASCENSION COMPLETE", "+" + format(gain) + " Core Shards · " + (1 + (state.cores + gain) * 0.25).toFixed(2) + "× base power");
     state.cores += gain;
     state.energy = 0;
     state.runEarned = 0;
@@ -312,6 +434,9 @@
   function activateBoost() {
     const now = Date.now();
     if (now < state.boostReadyAt || now < state.boostUntil) return;
+    prepareAudio();
+    playSound("boost");
+    showToast("OVERDRIVE ONLINE", "All energy production doubled for 30 seconds.");
     state.boostUntil = now + 30000;
     state.boostReadyAt = now + 300000;
     saveState();
@@ -389,6 +514,15 @@
     updateHud();
   }
 
+  $("sound-toggle").addEventListener("click", function () {
+    soundEnabled = !soundEnabled;
+    try { localStorage.setItem(SOUND_KEY, soundEnabled ? "on" : "off"); } catch (error) {}
+    updateSoundControl();
+    if (soundEnabled) {
+      prepareAudio();
+      playSound("toggle");
+    }
+  });
   $("pulse-button").addEventListener("click", tap);
   $("overdrive-button").addEventListener("click", activateBoost);
   $("tab-content").addEventListener("click", function (event) {
@@ -419,6 +553,8 @@
     renderTab();
     updateHud();
   });
+
+  updateSoundControl();
 
   // Apply capped idle income earned since the previous save.
   const awaySeconds = Math.min(MAX_OFFLINE_SECONDS, Math.max(0, (Date.now() - state.lastSavedAt) / 1000));
